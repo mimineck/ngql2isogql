@@ -92,6 +92,31 @@ public class GremlinAppender {
         return this;
     }
 
+    public GremlinAppender both(String... labels) {
+        sb.append(".both(").append(formatLabels(labels)).append(")");
+        return this;
+    }
+
+    public GremlinAppender repeat(String traversal) {
+        sb.append(".repeat(").append(traversal).append(")");
+        return this;
+    }
+
+    public GremlinAppender times(int n) {
+        sb.append(".times(").append(n).append(")");
+        return this;
+    }
+
+    public GremlinAppender emit() {
+        sb.append(".emit()");
+        return this;
+    }
+
+    public GremlinAppender range(int start, int end) {
+        sb.append(".range(").append(start).append(", ").append(end).append(")");
+        return this;
+    }
+
     public String getGremlin() {
         return sb.toString();
     }

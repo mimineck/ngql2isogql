@@ -56,7 +56,42 @@ public class ConverterTest {
     @Test
     public void testInsertEdge() {
         String ngql = "INSERT EDGE knows(weight) VALUES \"1\"->\"2\":(0.5)";
-        String expected = "g.V('1').addE('knows').to(V('2')).property('weight', 0.5)";
+        String expected = "g.V('1').addE('knows').to(__.V('2')).property('weight', 0.5)";
+        assertEquals(expected, convert(ngql));
+    }
+
+    @Test
+    public void testGoSimple() {
+        String ngql = "GO FROM \"1\" OVER follow YIELD name";
+        String expected = "g.V('1').out('follow').values('name')";
+        assertEquals(expected, convert(ngql));
+    }
+
+    @Test
+    public void testGoSteps() {
+        String ngql = "GO 3 STEPS FROM \"1\" OVER follow YIELD name";
+        String expected = "g.V('1').repeat(out('follow')).times(3).values('name')";
+        assertEquals(expected, convert(ngql));
+    }
+
+    @Test
+    public void testGoReversely() {
+        String ngql = "GO FROM \"1\" OVER follow REVERSELY YIELD name";
+        String expected = "g.V('1').in('follow').values('name')";
+        assertEquals(expected, convert(ngql));
+    }
+
+    @Test
+    public void testGoVariableSteps() {
+        String ngql = "GO 1 TO 3 STEPS FROM \"1\" OVER follow YIELD name";
+        String expected = "g.V('1').repeat(out('follow')).emit().times(3).values('name')";
+        assertEquals(expected, convert(ngql));
+    }
+
+    @Test
+    public void testGoWithWhere() {
+        String ngql = "GO FROM \"1\" OVER follow WHERE person.age > 18 YIELD name";
+        String expected = "g.V('1').out('follow').has('age', P.gt(18)).values('name')";
         assertEquals(expected, convert(ngql));
     }
 }

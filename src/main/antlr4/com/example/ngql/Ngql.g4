@@ -9,6 +9,7 @@ statement
     : match_statement
     | insert_vertex_statement
     | insert_edge_statement
+    | go_statement
     ;
 
 // MATCH
@@ -87,6 +88,31 @@ constant_list
     : constant (',' constant)*
     ;
 
+// GO
+go_statement
+    : 'GO' (step_clause)? 'FROM' id_list 'OVER' label_list (direction)? (where_clause)? 'YIELD' yield_item_list
+    ;
+
+step_clause
+    : (INTEGER 'TO')? INTEGER 'STEPS'
+    ;
+
+id_list
+    : vertex_id (',' vertex_id)*
+    ;
+
+direction
+    : 'REVERSELY' | 'BIDIRECT'
+    ;
+
+yield_item_list
+    : yield_item (',' yield_item)*
+    ;
+
+yield_item
+    : expression ('AS' variable_name)?
+    ;
+
 // Expressions
 expression
     : property_lookup                                       # ExprPropLookup
@@ -133,6 +159,14 @@ AS : 'AS' ;
 AND : 'AND' ;
 OR : 'OR' ;
 XOR : 'XOR' ;
+GO : 'GO' ;
+FROM : 'FROM' ;
+OVER : 'OVER' ;
+STEPS : 'STEPS' ;
+TO : 'TO' ;
+REVERSELY : 'REVERSELY' ;
+BIDIRECT : 'BIDIRECT' ;
+YIELD : 'YIELD' ;
 
 IDENTIFIER : [a-zA-Z_] [a-zA-Z0-9_]* ;
 
