@@ -1,2 +1,12 @@
-# 功能
-支持将Nebula的ngql语句进行语法解析，并最终将其转换为gremlin语句。
+# nGQL to ISO-GQL Converter
+
+This project parses Nebula Graph Query Language (nGQL) statements and converts them into ISO-GQL.
+
+## Requirements
+
+- Java 21
+- Maven
+
+## Usage
+
+(To be implemented)
